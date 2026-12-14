@@ -1,0 +1,12 @@
+/* Poppins, disajikan dari server sendiri (tanpa Google Fonts, jadi tidak ada permintaan ke pihak ketiga). Lisensi: SIL OFL. */
+@font-face{font-family:"Poppins";font-weight:400;font-style:normal;font-display:swap;src:local("Poppins Regular"),local("Poppins-Regular"),url("fonts/Poppins-Regular.ttf") format("truetype")}
+@font-face{font-family:"Poppins";font-weight:700;font-style:normal;font-display:swap;src:local("Poppins Bold"),local("Poppins-Bold"),url("fonts/Poppins-Bold.ttf") format("truetype")}
+:root{--font:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body,button,input,select,textarea{font-family:var(--font)}
+/* Hanya dua bobot tersedia (400 dan 700): judul dan penekanan memakai 700, sisanya 400 */
+h1,h2,h3,.brand,.bignum,.lv-t,strong,b,th,.ks-barhead strong,.tile strong,.ad-tile b,.gb-brand{font-weight:700!important}
+h4,h5,legend,summary,label,.btn,.tag,.badge,.chip,.st,.sn,.ks-sn,.ks-no,.ks-kn,.ks-mtag,.lane,.ans,.subtabs [role=tab],.bnav a,.next span,.toast,.ks-sl,.ad-lbl,.node .dot,.ks-o.ok,.ks-c.kanan,.ks-hit,.ks-k summary,.ks-sk label{font-weight:400!important}
+h1,h2,h3{letter-spacing:-.01em;line-height:1.25}
+h1{line-height:1.2}
+.kertas strong{font-weight:700!important}
+body{line-height:1.7}

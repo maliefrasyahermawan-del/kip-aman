@@ -1,0 +1,81 @@
+/* Lapisan "anti AI slop", dimuat paling akhir. Mengikuti aturan taste-skill (Leonxlnx).
+   Palet warna TIDAK diubah: semua warna tetap memakai variabel di style.css (hijau teal, krem hijau, tinta gelap).
+   Yang diubah: bobot huruf, label, gradien, bayangan, tombol, tinggi kolom isian, gerak, dan ukuran teks minimum. */
+:root{
+  --r:12px;--r-sm:8px;--r-lg:20px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --shadow:none;
+}
+
+/* Tipografi: bobot 400 dan 500 saja, judul rapat, label kalimat biasa */
+h1,h2,h3,h4,h5,strong,b,th,legend,summary,label,.btn,.tag,.badge,.brand,.bignum,.lv-t,.sn,.ks-sn,.ans,.lane,.chip,.chip .n,
+.st,.subtabs [role=tab],.bnav a,.node .dot,.ks-no,.ks-kn,.ks-mtag,.tile strong,.ad-tile b,.next span,.toast,.ks-barhead strong,
+.ks-o.ok,.ks-c.kanan,.ks-hit,.ks-k summary,.ks-sk label,.gb-brand,.ks-sl,.ad-lbl,.ad-fr b,.ks-steps li.on .ks-sl{font-weight:500!important}
+h1,h2,h3{letter-spacing:-.02em;font-weight:500!important}
+h1{line-height:1.1}
+.tag,.lane,.ks-mtag,.ks-kol h4,.ad-t th,.ad-lbl,.badge{text-transform:none!important;letter-spacing:0!important;font-size:.8125rem}
+.tag{box-shadow:none;background:var(--brand-soft);border-radius:var(--r-sm);padding:4px 10px}
+.small,.muted.small{font-size:.875rem}
+.bnav a,.ks-sl,.ad-t th,.ad-lbl,.lane,.badge,.ans{font-size:.8125rem!important}
+.lead,.ks-body,.ks-li,.ks-privasi,p{max-width:62ch}
+.ks-card p,.pbody p,.gb-info p{max-width:62ch}
+.ks-body,.ks-li{line-height:1.7}
+
+/* Tanpa gradien dan tanpa bayangan: pemisah lewat warna latar dan garis tipis */
+.hero,.hero::before,.heroart,#alur,.gb-info,.ks-modulcard .ks-mhead,.ks-track i,.flow::before,
+.node.now.end.ok,.node.now.end.warn,.ks-fb{background-image:none!important}
+.hero{background:var(--bg)}
+.heroart{background:var(--surface2);border-radius:var(--r-lg)}
+#alur{background:var(--surface2)}
+.gb-info{background:var(--brand-soft)}
+.ks-modulcard .ks-mhead{background:var(--brand)}
+.ks-track i{background:var(--brand)}
+.flow::before{background:var(--brand)}
+.node.now.end.ok{background:var(--ok-bg)}
+.node.now.end.warn{background:var(--warn-bg)}
+.card,.node.now,.btn.big,.subtabs [role=tab][aria-selected=true],.ks-o:hover:not(:disabled),.ks-c:hover:not(:disabled),
+.ks-k,.ks-pil,.ks-o,.ks-c,.ad-tile{box-shadow:none!important}
+.card,.ks-card,.ad-tile,.wz,.tile{border-radius:var(--r)}
+.heroart,.gb-form,.ks-modulcard{border-radius:var(--r-lg)}
+.ks-modulcard{border:1px solid var(--line)}
+.ks-modulcard .ks-nav{border-top:1px solid var(--line)}
+
+/* Bilah atas buram penuh dengan garis tipis */
+.top,.ks-bar{background:var(--bg)!important;backdrop-filter:none!important}
+.top{border-bottom:1px solid var(--line)}
+.ks-bar{border-bottom:1px solid var(--line)}
+
+/* Tombol: satu pasangan. Utama saja yang terisi, sisanya satu gaya (garis tipis) */
+.btn{min-height:44px;border-radius:var(--r-sm);transition:transform 150ms var(--ease),border-color 150ms var(--ease),background 150ms var(--ease);padding:10px 18px}
+.btn.sm{min-height:36px;padding:6px 12px}
+.btn.ghost{background:var(--surface);border:1px solid var(--line)}
+.btn.big{min-height:48px;padding:12px 22px;font-size:1rem}
+@media (hover:hover){
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(0) scale(.985)}
+  .btn.primary:hover{filter:none;background:color-mix(in srgb,var(--brand) 88%,var(--ink))}
+}
+
+/* Kolom isian 48px dengan label yang terlihat */
+input[type=text],input[type=password],input[type=email],input[type=number],input[type=date],select{min-height:48px;border-radius:var(--r-sm)}
+textarea{border-radius:var(--r-sm);line-height:1.6}
+
+/* Gerak: tiga lapis saja. Tidak ada pergeseran, pembesaran, atau kedutan pada pilihan */
+.card{transition:border-color 150ms var(--ease)}
+a.card{transition:transform 150ms var(--ease),border-color 150ms var(--ease)}
+@media (hover:hover){a.card:hover,.wz:hover{transform:translateY(-2px)}.card:hover{transform:none}}
+.ks-o:hover:not(:disabled){transform:none}
+.ks-c.sel{transform:none}
+.ks-sk input:checked+label{transform:none}
+.pulse{animation:none!important}
+.fl1,.fl2,.fl3{animation:none!important}
+.enter,.panel:not([hidden]),.ks-pane.enter{animation:taste-in .2s var(--ease) both!important}
+#hero-stats .stat{animation:none!important}
+@keyframes taste-in{from{opacity:0}to{opacity:1}}
+.ks-track i{transition:width .3s var(--ease)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.gv-coin{opacity:1;transform:translateX(98px)}}
+
+/* Kontras: teks badan tinta gelap, abu hanya untuk meta */
+body{color:var(--ink);line-height:1.65}
+.res{border-radius:var(--r-sm)}
+.ks-catat,.ad-ins li,.gb-poin li{border-radius:0 var(--r-sm) var(--r-sm) 0}

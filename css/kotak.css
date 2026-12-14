@@ -1,0 +1,27 @@
+/* Gaya kotak: putih, garis tipis, bayangan keras ke kanan bawah, ikon piksel. Tanpa garis hijau di sisi kiri. */
+:root{--nb-off:8px}
+.nb,.ks-catat,.res,.ad-q,.ad-note,.ks-privasi,.ad-ins li{
+  background:var(--surface);color:var(--ink);border:1px solid var(--ink);border-left:1px solid var(--ink);border-radius:2px;
+  box-shadow:var(--nb-off) var(--nb-off) 0 var(--ink)}
+.res{border-left:1px solid var(--ink);padding:14px 18px;margin:14px var(--nb-off) 18px 0;box-shadow:6px 6px 0 var(--line-s,var(--ink))}
+.res.ok{box-shadow:6px 6px 0 var(--ok)}
+.res.bad{box-shadow:6px 6px 0 var(--bad)}
+.res.warn{box-shadow:6px 6px 0 var(--warn)}
+.ks-catat{border-left:1px solid var(--ink);padding:16px 20px;margin:0 var(--nb-off) var(--nb-off) 0}
+.ks-privasi{margin:0 var(--nb-off) 20px 0;padding:14px 18px}
+.ad-note{margin:0 var(--nb-off) 0 0}
+.ad-q{border-left:1px solid var(--ink);padding:12px 18px;margin:0 var(--nb-off) 16px 0}
+
+.gb-poin{gap:22px;margin-top:10px}
+.gb-poin li.nb{display:flex;gap:20px;align-items:center;padding:18px 22px;margin-right:var(--nb-off);border-radius:2px}
+.nb-ic{display:grid;place-items:center;width:56px;height:56px;flex:0 0 auto;color:var(--ink)}
+.pix{width:100%;height:100%;fill:currentColor}
+.nb h3{margin:0 0 4px;font-size:1.15rem;color:var(--ink)}
+.nb p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.6}
+.gb-poin li.nb{background:var(--surface)}
+
+/* insight admin: tiap butir tetap satu kotak besar, jadi tanpa kotak per butir */
+.ad-ins li{background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+.ad-ins li:first-child{border-top:0}
+.ad-card{border:1px solid var(--ink);border-radius:2px;box-shadow:var(--nb-off) var(--nb-off) 0 var(--ink);margin-right:var(--nb-off)}
+.ad-stat>div{border-color:var(--ink)}
